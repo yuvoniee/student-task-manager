@@ -39,11 +39,11 @@ pipeline {
 
     post {
         success {
-            slackSend(channel: '#devops-builds', color: 'good', tokenCredentialId: 'slack-token',
+            slackSend(channel: '#devops-builds', color: 'good', tokenCredentialId: 'slacks-token',
                 message: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER} (${env.BUILD_URL})")
         }
         failure {
-            slackSend(channel: '#devops-builds', color: 'danger', tokenCredentialId: 'slack-token',
+            slackSend(channel: '#devops-builds', color: 'danger', tokenCredentialId: 'slacks-token',
                 message: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER} (${env.BUILD_URL})")
         }
     }
