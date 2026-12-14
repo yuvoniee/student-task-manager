@@ -4,103 +4,262 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Task Manager</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b5bdb'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236b4430'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f3d9a4'/%3E%3Cpath d='M11 16.5l3.5 3.5 6-7' stroke='%236b4430' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f6fb; --card: #ffffff; --ink: #1d2433; --muted: #6b7489;
-    --line: #e3e7f0; --accent: #3b5bdb; --accent-soft: #e7ecff;
-    --ok: #2b9348; --ok-soft: #e3f6e8; --danger: #d9363e; --danger-soft: #fdeaea;
+    --brown-d: #5e3b2a;  --brown: #7a4c37;  --brown-m: #a9794f;
+    --cream: #fdf8ee;    --cream-2: #f7e9c4; --peach: #f1dcc6;
+    --green: #a6c36b;    --green-d: #7da043; --ink: #5a3a2b; --muted: #9a7b66;
+    --danger: #c0574b;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    line-height: 1.45;
+    margin: 0; padding: 26px 14px 40px; color: var(--ink);
+    font-family: "Mali", "Segoe UI Rounded", "Trebuchet MS", "Segoe UI", sans-serif;
+    line-height: 1.4;
+    background-color: #f4efd9;
+    background-image:
+      linear-gradient(45deg, #ece6c8 25%, transparent 25%, transparent 75%, #ece6c8 75%),
+      linear-gradient(45deg, #ece6c8 25%, transparent 25%, transparent 75%, #ece6c8 75%);
+    background-size: 44px 44px; background-position: 0 0, 22px 22px;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 18px 56px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.01em; }
-  .sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted);
-            background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: #b8bfd0; }
-  .dot.up { background: var(--ok); } .dot.down { background: var(--danger); }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 18px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
-  .stat b { display: block; font-size: 1.6rem; }
-  .stat span { color: var(--muted); font-size: .85rem; }
+  /* ---------- outer shop frame ---------- */
+  .shop {
+    position: relative; max-width: 980px; margin: 0 auto; padding: 78px 26px 26px;
+    border: 9px solid var(--brown-d); border-radius: 40px;
+    background: repeating-linear-gradient(90deg, #6f4a38 0 4px, #654131 4px 8px);
+    box-shadow: 0 0 0 5px #f9f3e2, 0 0 0 7px var(--brown-d), 0 14px 30px rgba(94,59,42,.28);
+  }
+  .awning { position: absolute; top: 0; left: 0; right: 0; height: 86px; border-radius: 30px 30px 0 0; overflow: hidden; }
+  .awning .bar { height: 26px; background: var(--brown); border-bottom: 4px solid var(--brown-d); }
+  .awning .scallops { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; padding: 0 12px; margin-top: -2px; }
+  .awning .scallops i { height: 56px; border-radius: 0 0 28px 28px; border: 3px solid var(--brown-d); border-top: 0; }
+  .awning .scallops i:nth-child(odd)  { background: #fde8c4; }
+  .awning .scallops i:nth-child(even) { background: var(--green); }
 
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  form { display: grid; grid-template-columns: 1fr 190px auto; gap: 10px; }
-  input { font: inherit; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); min-width: 0; }
-  input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
-  button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; }
-  .add { background: var(--accent); color: #fff; padding: 11px 20px; font-weight: 600; }
-  .add:hover { filter: brightness(1.08); }
+  .sign {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 3;
+    min-width: 270px; max-width: 80%; text-align: center; padding: 8px 26px 9px;
+    background: var(--brown); border: 4px solid var(--brown-d); border-radius: 22px;
+    box-shadow: inset 0 0 0 3px #9b6a52, 0 4px 0 rgba(0,0,0,.18); color: #ffe9d6;
+  }
+  .sign h1 { margin: 0; font-size: 1.55rem; line-height: 1.1; letter-spacing: .01em; text-shadow: 0 2px 0 var(--brown-d); }
+  .sign p  { margin: 2px 0 0; font-size: .82rem; }
+  .sign .spark { color: #ffd9b8; margin: 0 6px; }
 
-  .tabs { display: flex; gap: 8px; margin: 20px 0 12px; }
-  .tab { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 7px 16px; border-radius: 999px; font-size: .9rem; }
-  .tab.active { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  /* ---------- inner paper ---------- */
+  .paper {
+    position: relative; background: var(--cream); border-radius: 26px;
+    border: 3px solid #fff; box-shadow: 0 0 0 3px var(--brown-d);
+    padding: 0 0 12px; overflow: hidden;
+  }
+  .paper::after { content:""; position:absolute; inset:7px; border: 2px dashed #e4d3b0; border-radius: 20px; pointer-events:none; }
 
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  li { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-  .check { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #c5cce0; background: #fff; color: #fff; font-size: 15px; line-height: 1; flex: none; }
-  .check:hover:not(:disabled) { border-color: var(--ok); }
-  li.done .check { background: var(--ok); border-color: var(--ok); cursor: default; }
+  .nav { display: flex; gap: 6px; padding: 14px 22px 0; position: relative; z-index: 1; }
+  .tab {
+    font: inherit; font-size: 1.12rem; font-weight: 700; color: var(--brown); cursor: pointer;
+    background: none; border: 0; padding: 6px 16px 8px; border-radius: 14px 14px 0 0;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .tab .ico { color: var(--green-d); font-size: 1.15rem; }
+  .tab:hover { background: #f6ecd2; }
+  .tab.active { background: var(--brown); color: #ffe9d6; }
+  .tab.active .ico { color: #d9ee9f; }
+
+  .hero {
+    position: relative; z-index: 1; margin: 0 14px; padding: 18px 20px 16px; border-radius: 20px 20px 0 0;
+    background: repeating-linear-gradient(135deg, #7a4c37 0 12px, #71442f 12px 24px);
+    color: #fff3e3; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .hero h2 { margin: 0; font-size: 1.9rem; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  .hero h2 .br { color: #e8c7a0; font-weight: 400; margin: 0 6px; }
+  .hero p { margin: 4px 0 10px; font-size: .88rem; opacity: .92; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; padding: 4px 18px; border-radius: 999px; border: 3px solid #fff3e3; }
+  .pill.light { background: var(--cream); color: var(--brown-d); }
+  .pill.dark  { background: #5c3a2a; border-color: #8a5b43; color: #ffe9d6; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #c9b79f; box-shadow: 0 0 0 2px #fff; }
+  .dot.up { background: #74b83c; } .dot.down { background: var(--danger); }
+
+  .ring { position: relative; width: 104px; height: 104px; flex: none; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .face { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1.05; color: var(--brown-d); }
+  .ring .face b { font-size: 1.5rem; display: block; }
+  .ring .face span { font-size: .62rem; letter-spacing: .04em; }
+
+  /* ---------- 3-column body ---------- */
+  .grid { position: relative; z-index: 1; display: grid; grid-template-columns: 190px minmax(0,1fr) 250px; gap: 18px; padding: 18px 24px 8px; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .frame { border: 3px solid var(--brown); border-radius: 12px; background: #fff; box-shadow: 0 0 0 3px #f1dcc6; overflow: hidden; }
+  .tile { padding: 10px 12px; text-align: center; }
+  .tile .emoji { font-size: 2.1rem; line-height: 1; display: block; margin-bottom: 2px; }
+  .tile b { font-size: 1.7rem; display: block; line-height: 1.1; color: var(--brown-d); }
+  .tile span { font-size: .78rem; color: var(--muted); }
+  .tile.t1 { background: #fbe7b8; } .tile.t2 { background: #f8d4bd; } .tile.t3 { background: #dfeab8; }
+
+  .btn {
+    font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; width: 100%;
+    display: flex; align-items: center; gap: 10px; padding: 0; overflow: hidden; border-radius: 18px;
+    border: 3px solid var(--brown-m); background: #f3dfbb; color: var(--cream);
+  }
+  .btn .i { width: 46px; align-self: stretch; display: grid; place-items: center; background: #f3dfbb; color: var(--brown); font-size: 1.15rem; }
+  .btn .t { flex: 1; align-self: stretch; display: grid; place-items: center; background: var(--brown); }
+  .btn.alt { border-color: var(--brown-m); } .btn.alt .t { background: #b98a5e; }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  .sec-title { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.45rem; color: var(--brown-d); }
+  .sec-title .badge { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-style: italic; font-size: 1.1rem; flex: none; }
+  .sec-title small { font-size: .78rem; color: var(--muted); font-weight: 400; align-self: flex-start; margin-top: 2px; }
+  .rule { border: 0; border-top: 2px dashed #e0cba4; margin: 6px 0 12px; }
+
+  .bubble { background: #f9ebc4; border-radius: 20px 20px 22px 22px; padding: 12px 16px; box-shadow: 3px 4px 0 #ecd49c; font-size: .9rem; }
+  .bubble + .bubble { margin-top: 12px; }
+
+  form { display: grid; gap: 8px; }
+  input {
+    font: inherit; font-size: .92rem; padding: 9px 14px; border: 2.5px solid #e1c999; border-radius: 16px;
+    background: #fffdf6; color: var(--ink); min-width: 0; width: 100%;
+  }
+  input::placeholder { color: #b9a187; }
+  input:focus { outline: none; border-color: var(--green-d); box-shadow: 0 0 0 3px #e3f0c4; }
+  .add { font: inherit; font-weight: 700; cursor: pointer; border: 3px solid var(--brown-d); border-radius: 16px; background: var(--green); color: #fff; padding: 8px; text-shadow: 0 1px 0 rgba(0,0,0,.2); box-shadow: 0 3px 0 var(--brown-d); }
+  .add:hover { filter: brightness(1.05); } .add:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brown-d); }
+
+  ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  li { display: flex; align-items: center; gap: 12px; background: #f9ebc4; border-radius: 18px; padding: 10px 12px; box-shadow: 3px 4px 0 #ecd49c; }
+  .check { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 3px solid var(--brown-m); background: #fffdf6; color: #fff; font-size: 15px; cursor: pointer; }
+  .check:hover:not(:disabled) { border-color: var(--green-d); background: #eef6d8; }
+  li.done { background: #e6efc8; box-shadow: 3px 4px 0 #cddc9f; }
+  li.done .check { background: var(--green-d); border-color: var(--green-d); cursor: default; }
   .info { flex: 1; min-width: 0; }
-  .title { font-weight: 600; word-break: break-word; }
-  li.done .title { text-decoration: line-through; color: var(--muted); }
-  .badge { display: inline-block; margin-top: 3px; font-size: .75rem; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-  li.done .badge { background: var(--ok-soft); color: var(--ok); }
-  .del { background: transparent; color: var(--muted); font-size: 1.1rem; padding: 6px 10px; }
-  .del:hover { background: var(--danger-soft); color: var(--danger); }
+  .ttl { font-weight: 700; word-break: break-word; }
+  li.done .ttl { text-decoration: line-through; color: var(--muted); }
+  .tag { display: inline-block; margin-top: 3px; font-size: .72rem; padding: 1px 10px; border-radius: 999px; background: var(--brown); color: #ffe9d6; }
+  li.done .tag { background: var(--green-d); }
+  .del { font: inherit; background: none; border: 0; color: var(--muted); font-size: 1.05rem; cursor: pointer; padding: 6px 9px; border-radius: 10px; }
+  .del:hover { background: #f6d6cf; color: var(--danger); }
+  .empty { text-align: center; color: var(--muted); padding: 22px 10px; margin-top: 14px; border: 2.5px dashed #e0cba4; border-radius: 18px; }
 
-  .empty { text-align: center; color: var(--muted); padding: 34px 10px; background: var(--card); border: 1px dashed var(--line); border-radius: 14px; }
-  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--danger); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: .9rem; display: none; }
-  footer { margin-top: 30px; text-align: center; color: var(--muted); font-size: .8rem; }
+  /* shelf decoration (pure CSS/emoji) */
+  .shelf { padding: 14px 10px 0; text-align: center; background: linear-gradient(#fbe3bb, #f6cf94); }
+  .shelf .row { font-size: 2.3rem; letter-spacing: 6px; line-height: 1.1; }
+  .shelf .plank { height: 14px; margin: 4px -10px 0; background: var(--brown-m); border-top: 3px solid var(--brown); }
+  .shelf .cap { background: var(--brown); color: #ffe9d6; font-size: .8rem; padding: 4px; margin: 0 -10px; }
+  .subj-row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .subj-row b { color: var(--brown-d); }
+  .meter { height: 8px; border-radius: 6px; background: #ecd9ad; overflow: hidden; margin-bottom: 6px; }
+  .meter i { display: block; height: 100%; background: var(--green-d); border-radius: 6px; }
 
-  @media (max-width: 600px) { form { grid-template-columns: 1fr; } .add { width: 100%; } }
+  .foot {
+    position: relative; z-index: 1; margin: 12px 14px 0; padding: 10px; text-align: center; border-radius: 0 0 18px 18px; font-size: .88rem; color: #fff3e3;
+    background: repeating-linear-gradient(135deg, #7a4c37 0 12px, #71442f 12px 24px);
+  }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--danger); color: #fff; padding: 10px 18px; border-radius: 16px; font-size: .9rem; display: none; z-index: 10; border: 3px solid #fff; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .col.left { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .col.left .btn { grid-column: span 3; }
+    .col.right { order: 3; }
+    .shop { padding: 108px 12px 14px; border-width: 7px; }
+    .sign { top: 18px; min-width: 0; width: 82%; padding: 6px 12px 8px; } .sign h1 { font-size: 1.2rem; } .sign p { font-size: .72rem; }
+    .awning { height: 110px; }
+    .awning .scallops { grid-template-columns: repeat(5, 1fr); } .awning .scallops i:nth-child(n+6) { display: none; }
+    .hero h2 { font-size: 1.5rem; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Student Task Manager</h1>
-      <p class="sub">Keep track of assignments, labs and exams.</p>
+<div class="shop">
+  <div class="awning"><div class="bar"></div><div class="scallops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="sign">
+    <h1>Student Task Manager</h1>
+    <p><span class="spark">&#10022;</span>fresh-baked plans for every day<span class="spark">&#10022;</span></p>
+  </div>
+
+  <div class="paper">
+    <nav class="nav" id="tabs">
+      <button class="tab active" data-filter="all"><span class="ico">&#9679;</span>All</button>
+      <button class="tab" data-filter="pending"><span class="ico">&#9201;</span>Pending</button>
+      <button class="tab" data-filter="done"><span class="ico">&#10003;</span>Done</button>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h2><span class="br">{</span>my tasks + progress<span class="br">}</span></h2>
+        <p>Keep track of assignments, labs and exams. One bite at a time!</p>
+        <div class="pills">
+          <span class="pill light"><span class="dot" id="dot"></span><span id="statusText">Checking API...</span></span>
+          <span class="pill dark" id="updated">last updated: --</span>
+        </div>
+      </div>
+      <div class="ring" aria-label="Completion progress">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="#fdf8ee" stroke="#fff3e3" stroke-width="10"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#ecd9ad" stroke-width="8"/>
+          <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#7da043" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/>
+        </svg>
+        <div class="face"><div><b id="pct">0%</b><span>DONE</span></div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- left: stats + buttons -->
+      <aside class="col left">
+        <div class="frame tile t1"><span class="emoji">&#127838;</span><b id="sTotal">0</b><span>Total tasks</span></div>
+        <div class="frame tile t2"><span class="emoji">&#129360;</span><b id="sPending">0</b><span>Pending</span></div>
+        <div class="frame tile t3"><span class="emoji">&#127856;</span><b id="sDone">0</b><span>Completed</span></div>
+        <button class="btn" id="btnRefresh" type="button"><span class="i">&#8635;</span><span class="t">Refresh</span></button>
+        <button class="btn alt" id="btnClear" type="button"><span class="i">&#10006;</span><span class="t">Clear done</span></button>
+      </aside>
+
+      <!-- middle: add + list -->
+      <main class="col">
+        <div>
+          <h3 class="sec-title"><span class="badge">a</span>New task <small>add to the tray</small></h3>
+          <hr class="rule">
+          <div class="bubble">
+            <form id="form">
+              <input id="title" placeholder="What do you need to do?" maxlength="120" required autocomplete="off">
+              <input id="subject" list="subjects" placeholder="Subject" maxlength="40" autocomplete="off">
+              <datalist id="subjects">
+                <option value="DevOps"><option value="DBMS"><option value="Operating Systems">
+                <option value="Networks"><option value="Maths"><option value="Project">
+              </datalist>
+              <button class="add" type="submit">+ Add task</button>
+            </form>
+          </div>
+        </div>
+        <div>
+          <h3 class="sec-title"><span class="badge">b</span>Task list <small id="shownCount"></small></h3>
+          <hr class="rule" style="margin-bottom:0">
+          <ul id="list"></ul>
+          <div class="empty" id="empty" style="display:none"></div>
+        </div>
+      </main>
+
+      <!-- right: shelf + subjects -->
+      <aside class="col right">
+        <div class="frame shelf">
+          <div class="row">&#129360;&#127838;&#129473;</div>
+          <div class="row">&#127856;&#127850;&#127849;</div>
+          <div class="plank"></div>
+          <div class="cap">today's bakery shelf</div>
+        </div>
+        <div>
+          <h3 class="sec-title"><span class="badge">c</span>By subject</h3>
+          <hr class="rule">
+          <div class="bubble" id="subjects-box"><span style="color:var(--muted)">No subjects yet.</span></div>
+        </div>
+      </aside>
     </div>
-    <div class="status"><span class="dot" id="dot"></span><span id="statusText">Checking API...</span></div>
-  </header>
 
-  <section class="stats">
-    <div class="stat"><b id="sTotal">0</b><span>Total tasks</span></div>
-    <div class="stat"><b id="sPending">0</b><span>Pending</span></div>
-    <div class="stat"><b id="sDone">0</b><span>Completed</span></div>
-  </section>
-
-  <section class="card">
-    <form id="form">
-      <input id="title" placeholder="What do you need to do?" maxlength="120" required autocomplete="off">
-      <input id="subject" list="subjects" placeholder="Subject" maxlength="40" autocomplete="off">
-      <datalist id="subjects">
-        <option value="DevOps"><option value="DBMS"><option value="Operating Systems">
-        <option value="Networks"><option value="Maths"><option value="Project">
-      </datalist>
-      <button class="add" type="submit">Add task</button>
-    </form>
-  </section>
-
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-filter="all">All</button>
-    <button class="tab" data-filter="pending">Pending</button>
-    <button class="tab" data-filter="done">Done</button>
-  </nav>
-
-  <ul id="list"></ul>
-  <div class="empty" id="empty" style="display:none"></div>
-
-  <footer>Built with Git &middot; Maven &middot; Docker &middot; Jenkins &middot; Slack</footer>
+    <div class="foot">Built with Git &middot; Maven &middot; Docker &middot; Jenkins &middot; Slack</div>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -129,6 +288,7 @@
   async function load() {
     try {
       tasks = await api("/tasks");
+      $("updated").textContent = "last updated: " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       render();
     } catch (e) { toast("Could not load tasks: " + e.message); }
   }
@@ -136,19 +296,48 @@
   async function checkHealth() {
     try {
       await api("/health");
-      $("dot").className = "dot up"; $("statusText").textContent = "API online";
+      $("dot").className = "dot up"; $("statusText").textContent = "status: OPEN";
     } catch (e) {
-      $("dot").className = "dot down"; $("statusText").textContent = "API offline";
+      $("dot").className = "dot down"; $("statusText").textContent = "status: CLOSED";
     }
+  }
+
+  function renderSubjects() {
+    const box = $("subjects-box");
+    box.textContent = "";
+    if (!tasks.length) {
+      const s = document.createElement("span"); s.style.color = "var(--muted)"; s.textContent = "No subjects yet.";
+      box.append(s); return;
+    }
+    const map = {};
+    tasks.forEach((t) => {
+      const k = t.subject || "General";
+      map[k] = map[k] || { n: 0, d: 0 };
+      map[k].n++; if (t.done) map[k].d++;
+    });
+    Object.keys(map).sort().forEach((k) => {
+      const row = document.createElement("div"); row.className = "subj-row";
+      const name = document.createElement("b"); name.textContent = k;
+      const cnt = document.createElement("span"); cnt.textContent = map[k].d + "/" + map[k].n;
+      row.append(name, cnt);
+      const meter = document.createElement("div"); meter.className = "meter";
+      const bar = document.createElement("i"); bar.style.width = Math.round((map[k].d / map[k].n) * 100) + "%";
+      meter.append(bar);
+      box.append(row, meter);
+    });
   }
 
   function render() {
     const done = tasks.filter((t) => t.done).length;
+    const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
     $("sTotal").textContent = tasks.length;
     $("sDone").textContent = done;
     $("sPending").textContent = tasks.length - done;
+    $("pct").textContent = pct + "%";
+    $("arc").setAttribute("stroke-dashoffset", String(264 - (264 * pct) / 100));
 
     const shown = tasks.filter((t) => filter === "all" || (filter === "done") === t.done);
+    $("shownCount").textContent = shown.length + " shown";
     const list = $("list");
     list.innerHTML = "";
     shown.forEach((t) => {
@@ -161,8 +350,8 @@
       check.onclick = () => act("/tasks/" + t.id + "/done", "PUT");
 
       const info = document.createElement("div"); info.className = "info";
-      const title = document.createElement("div"); title.className = "title"; title.textContent = t.title;
-      const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = t.subject || "General";
+      const title = document.createElement("div"); title.className = "ttl"; title.textContent = t.title;
+      const badge = document.createElement("span"); badge.className = "tag"; badge.textContent = t.subject || "General";
       info.append(title, badge);
 
       const del = document.createElement("button");
@@ -175,8 +364,9 @@
 
     const empty = $("empty");
     empty.style.display = shown.length ? "none" : "block";
-    empty.textContent = tasks.length === 0 ? "No tasks yet. Add your first one above."
-      : filter === "done" ? "Nothing completed yet." : "All caught up. No pending tasks.";
+    empty.textContent = tasks.length === 0 ? "The tray is empty. Add your first task!"
+      : filter === "done" ? "Nothing baked yet." : "All caught up. No pending tasks.";
+    renderSubjects();
   }
 
   async function act(path, method) {
@@ -205,6 +395,16 @@
     filter = btn.dataset.filter;
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
     render();
+  });
+
+  $("btnRefresh").addEventListener("click", () => { checkHealth(); load(); });
+  $("btnClear").addEventListener("click", async () => {
+    const doneTasks = tasks.filter((t) => t.done);
+    if (!doneTasks.length) { toast("No completed tasks to clear."); return; }
+    try {
+      for (const t of doneTasks) await api("/tasks/" + t.id, { method: "DELETE" });
+      await load();
+    } catch (e) { toast(e.message); }
   });
 
   checkHealth(); load();
