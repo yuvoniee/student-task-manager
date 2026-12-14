@@ -37,3 +37,12 @@ curl localhost:8080/health
 Open http://localhost:8080/ after starting the app. The page is served by the same Java
 application (`src/main/resources/static/index.html`) and uses the REST API above to add,
 complete, filter and delete tasks.
+
+## Slack notifications from the app
+Set the `SLACK_WEBHOOK_URL` environment variable (a Slack Incoming Webhook URL) and the app posts a message
+to Slack whenever a task is added, completed or deleted. If it is not set, notifications are simply off.
+
+```powershell
+$env:SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/XXX/YYY/ZZZ"
+docker run -d -p 9091:8080 -e SLACK_WEBHOOK_URL=$env:SLACK_WEBHOOK_URL --name stm student-task-manager
+```
