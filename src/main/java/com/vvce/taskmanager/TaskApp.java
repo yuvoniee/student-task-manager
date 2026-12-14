@@ -4,6 +4,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -26,8 +27,30 @@ public class TaskApp {
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/health", ex -> send(ex, 200, "{\"status\":\"UP\",\"app\":\"student-task-manager\"}"));
         server.createContext("/tasks", this::handleTasks);
+        server.createContext("/", this::serveFrontend);
         server.start();
         return server;
+    }
+
+    /** Serves the web page (src/main/resources/static/index.html) at "/". */
+    private void serveFrontend(HttpExchange ex) throws IOException {
+        String path = ex.getRequestURI().getPath();
+        if (!path.equals("/") && !path.equals("/index.html")) {
+            send(ex, 404, "{\"error\":\"not found\"}");
+            return;
+        }
+        try (InputStream in = TaskApp.class.getResourceAsStream("/static/index.html")) {
+            if (in == null) {
+                send(ex, 404, "{\"error\":\"frontend not found\"}");
+                return;
+            }
+            byte[] bytes = in.readAllBytes();
+            ex.getResponseHeaders().add("Content-Type", "text/html; charset=utf-8");
+            ex.sendResponseHeaders(200, bytes.length);
+            try (OutputStream os = ex.getResponseBody()) {
+                os.write(bytes);
+            }
+        }
     }
 
     private void handleTasks(HttpExchange ex) throws IOException {

@@ -38,6 +38,18 @@ class TaskAppTest {
     }
 
     @Test
+    void homePageIsServed() throws Exception {
+        HttpResponse<String> r = call("GET", "/", null);
+        assertEquals(200, r.statusCode());
+        assertTrue(r.body().contains("Student Task Manager"));
+    }
+
+    @Test
+    void unknownPathReturns404() throws Exception {
+        assertEquals(404, call("GET", "/nothing-here", null).statusCode());
+    }
+
+    @Test
     void healthReturnsUp() throws Exception {
         HttpResponse<String> r = call("GET", "/health", null);
         assertEquals(200, r.statusCode());

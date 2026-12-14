@@ -32,3 +32,8 @@ curl localhost:8080/health
 2. Configure Maven (`Maven3`) and JDK (`JDK17`) under *Manage Jenkins > Tools*.
 3. Create a Pipeline job pointing at this repo; Jenkins reads the `Jenkinsfile`.
 4. Each build posts SUCCESS / FAILED to the `#devops-builds` Slack channel.
+
+## Web frontend
+Open http://localhost:8080/ after starting the app. The page is served by the same Java
+application (`src/main/resources/static/index.html`) and uses the REST API above to add,
+complete, filter and delete tasks.
