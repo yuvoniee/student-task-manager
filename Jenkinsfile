@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('* * * * *')   // check GitHub every minute; build automatically on a new push
+    }
+
     environment {
         IMAGE_NAME = 'student-task-manager'
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
@@ -27,12 +31,15 @@ pipeline {
         }
         stage('Run Container') {
             steps {
-                bat '''
-                  docker rm -f stm || ver >nul
-                  docker run -d --name stm -p 9091:8080 %IMAGE_NAME%:%IMAGE_TAG%
-                  ping -n 16 127.0.0.1 >nul
-                  curl.exe -f http://localhost:9091/health
-                '''
+                // Secret-text credential 'slack-webhook' = Slack Incoming Webhook URL (app posts task events to Slack)
+                withCredentials([string(credentialsId: 'slack-webhook', variable: 'SLACK_WEBHOOK_URL')]) {
+                    bat '''
+                      docker rm -f stm || ver >nul
+                      docker run -d --name stm -p 9091:8080 -e SLACK_WEBHOOK_URL=%SLACK_WEBHOOK_URL% %IMAGE_NAME%:%IMAGE_TAG%
+                      ping -n 16 127.0.0.1 >nul
+                      curl.exe -f http://localhost:9091/health
+                    '''
+                }
             }
         }
     }

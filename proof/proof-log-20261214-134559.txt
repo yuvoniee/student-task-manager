@@ -1,0 +1,159 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214134559
+Username: GRANTHINI\cagra
+RunAs User: GRANTHINI\cagra
+Configuration Name: 
+Machine: GRANTHINI (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -ExecutionPolicy Bypass -File .\demo-proof.ps1
+Process ID: 27320
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+======================================================================
+  0. Who / where / when
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> Get-Date
+
+14 December 2026 13:45:59
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> whoami
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> hostname
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> [System.Environment]::OSVersion.VersionString
+Microsoft Windows NT 10.0.26300.0
+
+======================================================================
+  1. Tools installed
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git --version
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> java -version
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> mvn -v
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker --version
+
+
+======================================================================
+  2. Git: repository, branches, history
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git remote -v
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git branch -a
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git log --oneline --graph --all --decorate -n 15
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git status --short
+
+
+======================================================================
+  3. Maven: build + run all unit tests
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> mvn clean package
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> Get-ChildItem target\*.jar | Select-Object Name, Length
+
+Name   : student-task-manager-1.0.0.jar
+Length : 18398
+
+
+======================================================================
+  4. Docker: build image
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker build -t student-task-manager .
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker images student-task-manager
+
+
+======================================================================
+  5. Docker: run container on port 9091
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker rm -f stm 2>$null
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker run -d -p 9091:8080 -e SLACK_WEBHOOK_URL=$env:SLACK_WEBHOOK_URL --name stm student-task-manager
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker ps
+
+
+======================================================================
+  6. Test the REST API with curl
+======================================================================
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s http://localhost:9091/health
+{"status":"UP","app":"student-task-manager"}
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s -X POST http://localhost:9091/tasks -H "Content-Type: application/json" -d "@demo1.json"
+{"id":1,"title":"Finish DevOps ABA","subject":"DevOps","done":false}
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s -X POST http://localhost:9091/tasks -H "Content-Type: application/json" -d "@demo2.json"
+{"id":2,"title":"Revise Automata","subject":"Automata","done":false}
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s http://localhost:9091/tasks
+ata","done":false}]
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s -X PUT http://localhost:9091/tasks/1/done
+{"id":1,"title":"Finish DevOps ABA","subject":"DevOps","done":true}
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s http://localhost:9091/tasks
+ta","done":false}]
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> curl.exe -s -o NUL -w "Web frontend: HTTP %{http_code}\n" http://localhost:9091/
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> docker logs stm
+
+
+======================================================================
+  7. Git: commit the frontend on feature/frontend
+======================================================================
+git : Already on 'feature/frontend'
+At C:\Users\cagra\OneDrive\Desktop\student-task-manager\demo-proof.ps1:66 char:1
++ git checkout feature/frontend 2>$null
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Already on 'feature/frontend':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git add src README.md
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git commit -m "Add bakery-themed web frontend"
+
+
+PS C:\Users\cagra\OneDrive\Desktop\student-task-manager> git log --oneline -n 5
+
+
+======================================================================
+  DONE - open http://localhost:9091 and the Jenkins / Slack windows for screenshots
+======================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261214134613
+**********************
